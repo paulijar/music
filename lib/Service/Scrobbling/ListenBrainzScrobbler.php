@@ -126,6 +126,7 @@ class ListenBrainzScrobbler extends ExternalScrobbler {
 			}
 		}
 
+		\assert(\is_string($response)); // for Scrutinizer, CURLOPT_RETURNTRANSFER guarantees that $response is a string if not false
 		return \json_decode($response, true);
 	}
 }
