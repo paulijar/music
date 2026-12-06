@@ -1,8 +1,10 @@
 ## [Unreleased]
 
 ### Added
-- Subsonic API: Proprietary extension `songListsNCM` providing the method `getSongList`
-  [#192](https://github.com/nc-music/music/pull/192) @paroj
+- Subsonic API:
+  * Proprietary extension `songListsNCM` providing the method `getSongList`
+    [#192](https://github.com/nc-music/music/pull/192) @paroj
+  * OpenSubsonic extension [topSongsByArtistId](https://opensubsonic.github.io/pr/299/docs/extensions/topsongsbyartistid/)
 - Scrobbling to ListenBrainz
   [#69](https://github.com/nc-music/music/issues/69)
 

@@ -316,7 +316,13 @@ class SubsonicController extends ApiController {
 	}
 
 	#[SubsonicAPI]
-	protected function getTopSongs(string $artist, int $count = 50) : array {
+	protected function getTopSongs(?string $id, ?string $artist, int $count = 50) : array {
+		if (!empty($id)) {
+			$artist = self::ripIdPrefix($id); // get rid of 'artist-' prefix
+		} elseif (empty($artist)) {
+			throw new SubsonicException('Either id or artist must be specified', 10);
+		}
+
 		$tracks = $this->lastfmService->getTopTracks($artist, $this->user(), $count);
 		return ['topSongs' => [
 			'song' => $this->tracksToApi($tracks)
@@ -1115,6 +1121,7 @@ class SubsonicController extends ApiController {
 			[ 'name' => 'getPodcastEpisode', 'versions' => [1] ],
 			[ 'name' => 'songLyrics', 'versions' => [1] ],
 			[ 'name' => 'indexBasedQueue', 'versions' => [1] ],
+			[ 'name' => 'topSongsByArtistId', 'versions' => [1] ],
 			[ 'name' => 'songListsNCM', 'versions' => [1] ], // proprietary
 		]];
 	}
