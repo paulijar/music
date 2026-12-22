@@ -389,10 +389,20 @@ class SubsonicController extends ApiController {
 			$entity = $this->albumBusinessLayer->find($entityId, $userId);
 		} elseif ($type == Artist::PREFIX) {
 			$entity = $this->artistBusinessLayer->find($entityId, $userId);
+		} elseif ($type == Track::PREFIX) {
+			$track = $this->trackBusinessLayer->find($entityId, $userId);
+			$entity = $this->albumBusinessLayer->find($track->getAlbumId(), $userId);
 		} elseif ($type == PodcastChannel::PREFIX) {
 			$entity = $this->podcastService->getChannel($entityId, $userId, /*$includeEpisodes=*/ false);
+		} elseif ($type == PodcastEpisode::PREFIX) {
+			$episode = $this->podcastService->getEpisode($entityId, $userId);
+			$entity = $this->podcastService->getChannel($episode->getChannelId(), $userId, /*$includeEpisodes=*/ false);
 		} elseif ($type == Playlist::PREFIX) {
 			$entity = $this->playlistBusinessLayer->find($entityId, $userId);
+		} elseif ($type == RadioStation::PREFIX) {
+			$entity = $this->radioStationBusinessLayer->find($entityId, $userId);
+		} else {
+			throw new SubsonicException("Unsupported id format $id");
 		}
 
 		if (!empty($entity)) {
